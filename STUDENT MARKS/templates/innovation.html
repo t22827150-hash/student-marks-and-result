@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Innovation | Student Result System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar admin-sidebar">
+            <div class="brand">
+                <i class="fas fa-chart-bar"></i> Student Marks & Results
+            </div>
+            <nav>
+                <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('add_student') }}">Add Student</a>
+                <a href="{{ url_for('manage_students') }}">Manage Students</a>
+                <a href="{{ url_for('add_subject') }}">Add Subject</a>
+                <a href="{{ url_for('enter_marks') }}">Enter Marks</a>
+                <a href="{{ url_for('results') }}">Results</a>
+                <a href="{{ url_for('innovation') }}" class="active">Innovation</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            </nav>
+        </aside>
+        <main>
+            <div class="innovation-banner">
+                <h1>🚀 System Innovation</h1>
+                <p>Discover the latest features and upcoming enhancements to the Student Result Management System</p>
+            </div>
+
+            <section>
+                <h2 class="section-title">✨ Key Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="badge">Active</div>
+                        <div class="feature-icon">📊</div>
+                        <h3>Advanced Dashboard</h3>
+                        <p>Real-time statistics and comprehensive analytics for administrators to monitor student performance and system metrics at a glance.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="badge">Active</div>
+                        <div class="feature-icon">👥</div>
+                        <h3>Student Management</h3>
+                        <p>Complete student lifecycle management including registration, profile updates, and easy bulk operations for efficient administration.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="badge">Active</div>
+                        <div class="feature-icon">📝</div>
+                        <h3>Mark Entry System</h3>
+                        <p>Intuitive interface for entering and updating student marks with validation, preventing data entry errors and ensuring data integrity.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="badge">Active</div>
+                        <div class="feature-icon">📈</div>
+                        <h3>Results Tracking</h3>
+                        <p>Comprehensive results management with automatic grade calculation, pass/fail status, and detailed performance analytics.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="badge new">New</div>
+                        <div class="feature-icon">🎨</div>
+                        <h3>Modern UI Design</h3>
+                        <p>Redesigned interface with gradient themes, smooth animations, and responsive layout for better user experience across all devices.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="badge new">New</div>
+                        <div class="feature-icon">🔒</div>
+                        <h3>Role-Based Access</h3>
+                        <p>Secure authentication with admin and student roles, ensuring appropriate access levels and data privacy for all users.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="coming-soon">
+                <h3>🎯 Coming Soon</h3>
+                <p>We're actively working on exciting new features including export to PDF/Excel, advanced filtering, progress graphs, notification system, and mobile app support!</p>
+            </section>
+
+            <section>
+                <h2 class="section-title">🗺️ Development Roadmap</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot">✓</div>
+                        <div class="timeline-content">
+                            <h4>Phase 1: Core System</h4>
+                            <p>Complete database schema, user authentication, and basic CRUD operations for students, subjects, and marks.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot">✓</div>
+                        <div class="timeline-content">
+                            <h4>Phase 2: Admin Dashboard</h4>
+                            <p>Advanced analytics, real-time statistics, and comprehensive management tools for administrators.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot">✓</div>
+                        <div class="timeline-content">
+                            <h4>Phase 3: UI Enhancement</h4>
+                            <p>Modern, responsive design with gradient themes, smooth animations, and improved user experience.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot">4</div>
+                        <div class="timeline-content">
+                            <h4>Phase 4: Export & Reports (Coming Soon)</h4>
+                            <p>Export results to PDF/Excel format, generate comprehensive reports, and print functionality.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot">5</div>
+                        <div class="timeline-content">
+                            <h4>Phase 5: Mobile App (Future)</h4>
+                            <p>Native mobile applications for iOS and Android with full feature parity to the web platform.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot">6</div>
+                        <div class="timeline-content">
+                            <h4>Phase 6: AI & Predictions (Future)</h4>
+                            <p>Artificial intelligence-based performance predictions and personalized learning recommendations.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="feedback-panel">
+                <h2 class="section-title">📞 Feedback & Support</h2>
+                <p>We're always looking to improve! If you have suggestions for new features or encounter any issues, please reach out to our support team. Your feedback is invaluable in shaping the future of our system.</p>
+            </section>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

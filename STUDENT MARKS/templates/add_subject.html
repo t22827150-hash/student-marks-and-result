@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Subject | Student Result System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar admin-sidebar">
+            <div class="brand">
+                <i class="fas fa-chart-bar"></i> Student Marks & Results
+            </div>
+            <nav>
+                <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('add_student') }}">Add Student</a>
+                <a href="{{ url_for('manage_students') }}">Manage Students</a>
+                <a href="{{ url_for('add_subject') }}" class="active">Add Subject</a>
+                <a href="{{ url_for('enter_marks') }}">Enter Marks</a>
+                <a href="{{ url_for('results') }}">Results</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            </nav>
+        </aside>
+        <main>
+            <header class="page-header">
+                <div>
+                    <p class="page-badge">New Subject</p>
+                    <h1>Add Subject</h1>
+                    <p class="page-description">Create a colorful learning path by adding subjects with unique codes. Keep the curriculum updated for students to succeed.</p>
+                </div>
+                <div class="header-actions">
+                    <a href="{{ url_for('results') }}" class="button outline">
+                        <i class="fas fa-chart-bar"></i> View Results
+                    </a>
+                </div>
+            </header>
+
+            <section class="summary-cards">
+                <div class="summary-card students-count">
+                    <div class="card-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div>
+                        <span>Total Subjects</span>
+                        <h2>{{ subjects|length }}</h2>
+                    </div>
+                </div>
+                <div class="summary-card active-class">
+                    <div class="card-icon">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <div>
+                        <span>Subject Codes</span>
+                        <h2>{{ subjects|length }}</h2>
+                    </div>
+                </div>
+                <div class="summary-card department-count">
+                    <div class="card-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div>
+                        <span>Creative Curriculum</span>
+                        <h2>Fresh Design</h2>
+                    </div>
+                </div>
+            </section>
+
+            <div class="content-card form-card">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="alerts">
+                            {% for category, message in messages %}
+                                <div class="alert {{ category }}">{{ message }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+                <div class="form-grid">
+                    <form method="post" id="subjectForm" class="subject-form">
+                        <div class="form-group">
+                            <label for="subject_name">Subject Name</label>
+                            <input type="text" id="subject_name" name="subject_name" value="{{ subject.subject_name if subject else '' }}" placeholder="Enter subject name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject_code">Subject Code</label>
+                            <input type="text" id="subject_code" name="subject_code" value="{{ subject.subject_code if subject else '' }}" placeholder="Enter code like MATH101" required>
+                        </div>
+                        <button type="submit" class="button primary">{{ 'Update Subject' if subject else 'Add Subject' }}</button>
+                    </form>
+                </div>
+            </div>
+
+            <section class="content-card">
+                <div class="section-heading">
+                    <div>
+                        <h2>Subject List</h2>
+                        <p>Manage all existing subjects and keep your curriculum fresh.</p>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table id="subjectsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Code</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in subjects %}
+                            <tr>
+                                <td>{{ item.subject_id }}</td>
+                                <td>{{ item.subject_name }}</td>
+                                <td>{{ item.subject_code }}</td>
+                                <td>
+                                    <a class="button small outline" href="{{ url_for('edit_subject', subject_id=item.subject_id) }}">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </a>
+                                    <a class="button small danger" href="{{ url_for('delete_subject', subject_id=item.subject_id) }}">
+                                        <i class="fas fa-trash-alt"></i> Delete
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/validation.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Student Result System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar admin-sidebar">
+            <div class="brand">
+                <i class="fas fa-chart-bar"></i>
+                <span class="brand-text">Student Marks</span>
+            </div>
+            <nav>
+                <a href="{{ url_for('admin_dashboard') }}" class="active">
+                    <span class="icon"><i class="fas fa-home"></i></span>
+                    <span class="label">Dashboard</span>
+                </a>
+                <a href="{{ url_for('add_student') }}">
+                    <span class="icon"><i class="fas fa-user-plus"></i></span>
+                    <span class="label">Add Student</span>
+                </a>
+                <a href="{{ url_for('manage_students') }}">
+                    <span class="icon"><i class="fas fa-users"></i></span>
+                    <span class="label">Manage Students</span>
+                </a>
+                <a href="{{ url_for('add_subject') }}">
+                    <span class="icon"><i class="fas fa-book"></i></span>
+                    <span class="label">Add Subject</span>
+                </a>
+                <a href="{{ url_for('enter_marks') }}">
+                    <span class="icon"><i class="fas fa-pen"></i></span>
+                    <span class="label">Enter Marks</span>
+                </a>
+                <a href="{{ url_for('results') }}">
+                    <span class="icon"><i class="fas fa-trophy"></i></span>
+                    <span class="label">Results</span>
+                </a>
+                <a href="{{ url_for('innovation') }}">
+                    <span class="icon"><i class="fas fa-lightbulb"></i></span>
+                    <span class="label">Features</span>
+                </a>
+                <a href="{{ url_for('logout') }}" class="logout-btn">
+                    <span class="icon"><i class="fas fa-sign-out-alt"></i></span>
+                    <span class="label">Logout</span>
+                </a>
+            </nav>
+        </aside>
+        <main>
+            <header>
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome back, <strong>{{ session.username }}</strong>. Here's your system overview.</p>
+                </div>
+                <div class="user-card">
+                    <i class="fas fa-user-shield"></i> Admin
+                </div>
+            </header>
+
+            <section class="stats-section">
+                <h2 class="section-title">📊 Live Metrics</h2>
+                <p class="section-subtitle">A quick pulse report of students, subjects, results and success rates.</p>
+                <div class="cards">
+                    <div class="card card-students">
+                        <div class="card-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Total Students</h3>
+                            <p class="card-value">{{ total_students }}</p>
+                            <span class="card-label">Active Students</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 100%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card card-subjects">
+                        <div class="card-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Total Subjects</h3>
+                            <p class="card-value">{{ total_subjects }}</p>
+                            <span class="card-label">Registered Subjects</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 100%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card card-results">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Total Results</h3>
+                            <p class="card-value">{{ total_results }}</p>
+                            <span class="card-label">Results Entered</span>
+                            {% set result_percentage = (total_results / total_students * 100) if total_students > 0 else 0 %}
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: {{ result_percentage }}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card card-passed">
+                        <div class="card-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Passed Students</h3>
+                            <p class="card-value">{{ passed_students }}</p>
+                            <span class="card-label">Successful Students</span>
+                            {% set pass_percentage = (passed_students / total_students * 100) if total_students > 0 else 0 %}
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: {{ pass_percentage }}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="analysis-section">
+                <h2 class="section-title">📈 Performance Analysis</h2>
+                <p class="section-subtitle">Deep-dive insights to help you spot trends, improve completion, and celebrate high achievers.</p>
+                <div class="analysis-cards">
+                    <div class="analysis-card analysis-completion">
+                        <div class="analysis-header">
+                            <div class="analysis-title">
+                                <i class="fas fa-tasks"></i>
+                                <span>Result Completion</span>
+                            </div>
+                            {% set completion = (total_results / total_students * 100) if total_students > 0 else 0 %}
+                            <div class="analysis-value">{{ completion|int }}%</div>
+                        </div>
+                        <div class="circular-progress">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" class="circle-bg"></circle>
+                                <circle cx="50" cy="50" r="45" class="circle-progress" style="stroke-dasharray: {{ completion * 2.83 }} 283"></circle>
+                            </svg>
+                            <div class="progress-text">{{ total_results }}/{{ total_students }}</div>
+                        </div>
+                    </div>
+
+                    <div class="analysis-card analysis-success">
+                        <div class="analysis-header">
+                            <div class="analysis-title">
+                                <i class="fas fa-trophy"></i>
+                                <span>Success Rate</span>
+                            </div>
+                            {% set success_rate = (passed_students / total_students * 100) if total_students > 0 else 0 %}
+                            <div class="analysis-value">{{ success_rate|int }}%</div>
+                        </div>
+                        <div class="circular-progress">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" class="circle-bg"></circle>
+                                <circle cx="50" cy="50" r="45" class="circle-progress" style="stroke-dasharray: {{ success_rate * 2.83 }} 283"></circle>
+                            </svg>
+                            <div class="progress-text">{{ passed_students }}/{{ total_students }}</div>
+                        </div>
+                    </div>
+
+                    <div class="analysis-card analysis-subjects">
+                        <div class="analysis-header">
+                            <div class="analysis-title">
+                                <i class="fas fa-book-reader"></i>
+                                <span>Curriculum Coverage</span>
+                            </div>
+                            <div class="analysis-value">{{ total_subjects }}</div>
+                        </div>
+                        <div class="subject-badges">
+                            {% for i in range(1, total_subjects + 1) %}
+                            <div class="subject-badge">Subject {{ i }}</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

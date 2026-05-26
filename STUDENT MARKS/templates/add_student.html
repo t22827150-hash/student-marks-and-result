@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ 'Edit Student' if student else 'Add Student' }} | Student Result System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar admin-sidebar">
+            <div class="brand">
+                <i class="fas fa-chart-bar"></i> Student Marks & Results
+            </div>
+            <nav>
+                <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('add_student') }}" class="active">Add Student</a>
+                <a href="{{ url_for('manage_students') }}">Manage Students</a>
+                <a href="{{ url_for('add_subject') }}">Add Subject</a>
+                <a href="{{ url_for('enter_marks') }}">Enter Marks</a>
+                <a href="{{ url_for('results') }}">Results</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            </nav>
+        </aside>
+        <main>
+            <header class="page-header">
+                <div>
+                    <p class="page-badge">Student Entry</p>
+                    <h1>{{ 'Edit Student' if student else 'Add Student' }}</h1>
+                    <p class="page-description">Add or update student details with quick access to the student dashboard and essential actions.</p>
+                </div>
+                <div class="header-actions">
+                    <a href="{{ url_for('manage_students') }}" class="button outline">
+                        <i class="fas fa-users"></i> Manage Students
+                    </a>
+                </div>
+            </header>
+
+            <section class="content-card form-card">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="alerts">
+                            {% for category, message in messages %}
+                                <div class="alert {{ category }}">{{ message }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+                <div class="form-grid">
+                    <form method="post" id="studentForm" class="subject-form">
+                        <div class="form-group">
+                            <label for="name">Student Name</label>
+                            <input type="text" id="name" name="name" value="{{ student.name if student else '' }}" placeholder="Enter full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register_number">Register Number</label>
+                            <input type="text" id="register_number" name="register_number" value="{{ student.register_number if student else '' }}" placeholder="e.g. STU1005" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="department">Department</label>
+                            <input type="text" id="department" name="department" value="{{ student.department if student else '' }}" placeholder="e.g. Science" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="student_class">Class</label>
+                            <input type="text" id="student_class" name="student_class" value="{{ student.class if student else '' }}" placeholder="e.g. Class 10" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" value="{{ student.email if student else '' }}" placeholder="Optional email address">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="text" id="phone" name="phone" value="{{ student.phone if student else '' }}" placeholder="Optional phone number">
+                        </div>
+                        <button type="submit" class="button primary">{{ 'Update Student' if student else 'Add Student' }}</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/validation.js') }}"></script>
+</body>
+</html>

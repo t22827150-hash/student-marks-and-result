@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | Result Overview</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <a class="brand" href="#" title="Result Hub">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3l7 4v5c0 5-3.4 9.2-7 11-3.6-1.8-7-6-7-11V7l7-4z" />
+                    <path d="M9.5 12.5l1.5 1.5 3.5-3.5" />
+                </svg>
+            </a>
+            <nav>
+                <a href="{{ url_for('student_dashboard') }}" class="active" title="Dashboard">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 10l9-7 9 7v9a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V14H9v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9z" />
+                        </svg>
+                    </span>
+                    <span class="label">Dashboard</span>
+                </a>
+                <a href="{{ url_for('logout') }}" title="Logout">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 17l5-5-5-5" />
+                            <path d="M21 12H9" />
+                            <path d="M12 19H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h7" />
+                        </svg>
+                    </span>
+                    <span class="label">Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main>
+            <header class="page-header">
+                <div>
+                    <p class="tagline">Your result, reimagined</p>
+                    <h1>{{ student.name if student else session.username }}</h1>
+                </div>
+                <div class="status-badge {{ summary.status|lower }}">{{ summary.status }}</div>
+            </header>
+
+            <section class="hero-panel">
+                <div class="hero-card">
+                    <div class="hero-card-text">
+                        <span>Overall progress</span>
+                        <h2>{{ summary.percentage }}%</h2>
+                        <p>Grade {{ summary.grade }} · Total {{ summary.total }} marks</p>
+                    </div>
+                    <div class="hero-meter" style="--score: {{ summary.percentage if summary.percentage <= 100 else 100 }};">
+                        <span>{{ summary.percentage }}%</span>
+                    </div>
+                </div>
+
+                <div class="quick-info">
+                    <div class="mini-card">
+                        <span>Average</span>
+                        <strong>{{ summary.average }}</strong>
+                    </div>
+                    <div class="mini-card">
+                        <span>Register</span>
+                        <strong>{{ student.register_number if student else 'N/A' }}</strong>
+                    </div>
+                    <div class="mini-card">
+                        <span>Status</span>
+                        <strong>{{ summary.status }}</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section id="marks" class="marks-panel">
+                <div class="marks-header">
+                    <div>
+                        <h2>Subject Performance</h2>
+                        <p>Clear progress bars show your strength in every subject.</p>
+                    </div>
+                </div>
+
+                <div class="marks-grid">
+                    {% if marks %}
+                        {% for item in marks %}
+                        <div class="mark-row">
+                            <div class="mark-info">
+                                <span class="subject">{{ item.subject_name }}</span>
+                                <span class="subject-code">{{ item.subject_code }}</span>
+                            </div>
+                            <div class="score-block">
+                                <strong>{{ item.marks }}</strong>
+                                <div class="progress-track">
+                                    <div class="progress-fill" style="width: {{ item.marks if item.marks <= 100 else 100 }}%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="empty-card">No marks available yet.</div>
+                    {% endif %}
+                </div>
+            </section>
+
+            <a class="fab" href="#marks" title="See marks">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14" />
+                    <path d="M5 12h14" />
+                </svg>
+            </a>
+        </main>
+    </div>
+</body>
+</html>

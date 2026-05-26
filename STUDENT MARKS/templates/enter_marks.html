@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enter Marks | Student Result System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar admin-sidebar">
+            <div class="brand">
+                <i class="fas fa-chart-bar"></i> Student Marks & Results
+            </div>
+            <nav>
+                <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('add_student') }}">Add Student</a>
+                <a href="{{ url_for('manage_students') }}">Manage Students</a>
+                <a href="{{ url_for('add_subject') }}">Add Subject</a>
+                <a href="{{ url_for('enter_marks') }}" class="active">Enter Marks</a>
+                <a href="{{ url_for('results') }}">Results</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            </nav>
+        </aside>
+        <main>
+            <header class="page-header">
+                <div>
+                    <p class="page-badge">Marks Entry</p>
+                    <h1>Enter Marks</h1>
+                    <p class="page-description">Add scores for students quickly, and keep academic results up to date with clear selection and instant access.</p>
+                </div>
+                <div class="header-actions">
+                    <a href="{{ url_for('results') }}" class="button primary"><i class="fas fa-trophy"></i> View Results</a>
+                </div>
+            </header>
+
+            <section class="summary-cards">
+                <div class="summary-card students-count">
+                    <div class="card-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div>
+                        <span>Total Students</span>
+                        <h2>{{ students|length }}</h2>
+                    </div>
+                </div>
+                <div class="summary-card active-class">
+                    <div class="card-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div>
+                        <span>Total Subjects</span>
+                        <h2>{{ subjects|length }}</h2>
+                    </div>
+                </div>
+                <div class="summary-card department-count">
+                    <div class="card-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <span>Fast Entry</span>
+                        <h2>Ready</h2>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-card form-card">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="alerts">
+                            {% for category, message in messages %}
+                                <div class="alert {{ category }}">{{ message }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+
+                <div class="form-grid">
+                    <form method="post" id="marksForm" class="subject-form">
+                        <div class="form-group">
+                            <label for="student_id">Student</label>
+                            <select id="student_id" name="student_id" required>
+                                <option value="">Select student</option>
+                                {% for student in students %}
+                                <option value="{{ student.student_id }}">{{ student.name }} ({{ student.register_number }})</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject_id">Subject</label>
+                            <select id="subject_id" name="subject_id" required>
+                                <option value="">Select subject</option>
+                                {% for subject in subjects %}
+                                <option value="{{ subject.subject_id }}">{{ subject.subject_name }} ({{ subject.subject_code }})</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="marks">Marks</label>
+                            <input type="number" id="marks" name="marks" min="0" max="100" placeholder="0-100" required>
+                        </div>
+                        <button type="submit" class="button primary">Save Marks</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/validation.js') }}"></script>
+</body>
+</html>
